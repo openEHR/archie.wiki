@@ -1,4 +1,4 @@
-For setup, follow the steps in: (http://central.sonatype.org/pages/gradle.html)
+For setup, follow the steps in http://central.sonatype.org/pages/gradle.html
 
 Take the following steps to release Archie to version x.x.x:
 * In the build.gradle file, update the version of the project
