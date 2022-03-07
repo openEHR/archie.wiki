@@ -7,15 +7,17 @@ Take the following steps to deploy and release Archie to version x.x.x:
 * In the README, also update the version anywhere that it is used
 * Commit these two files with the message "Update version to x.x.x"
 * Add a tag to this version
-    * `git tag x.x.x`
+    * `git tag vx.x.x`
     * `git push --tags`
 * Push the changes
     * `git push`
 * Go to [Github Releases](https://github.com/openehr/archie/releases) and add release notes for the newly added tag
 
-# Deploying
+# Deploying to Ossrh/maven central
 * Start a deployment
-    * `./gradlew clean build uploadArchives`
+    * Make sure you have GPG setup with a private key recognized by Ossrh
+    * Make sure you have an Ossrh account with the correct rights
+    * `./gradlew clean build publish`
         * If you encounter an 'could not find metadata' error: ignore this, this is expected behaviour
     * Go to oss.sonatype.org and login
     * Click staging in the left sidebar
