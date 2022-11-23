@@ -19,7 +19,7 @@ Take the following steps to deploy and release Archie to version x.x.x:
     * Make sure you have an Ossrh account with the correct rights
     * `./gradlew clean build publish`
         * If you encounter an 'could not find metadata' error: ignore this, this is expected behaviour
-    * Go to oss.sonatype.org and login
+    * Go to https://oss.sonatype.org and login
     * Click `staging repositories` in the left sidebar
     * Select the last repository with `com.nedap`
     * Click the `close` button in the top-menu bar and click `confirm`
