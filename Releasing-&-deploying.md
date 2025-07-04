@@ -13,18 +13,24 @@ Take the following steps to deploy and release Archie to version x.x.x:
     * `git push`
 * Go to [Github Releases](https://github.com/openehr/archie/releases) and add release notes for the newly added tag
 
-# Deploying to Ossrh/maven central
-* Start a deployment
-    * Make sure you have GPG setup with a private key recognized by Ossrh
-    * Make sure you have an Ossrh account with the correct rights
-    * `./gradlew clean build publish`
-        * If you encounter an 'could not find metadata' error: ignore this, this is expected behaviour
-    * Go to https://oss.sonatype.org and login
-    * Click `staging repositories` in the left sidebar
-    * Select the last repository with `com.nedap`
-    * Click the `close` button in the top-menu bar and click `confirm`
-    * Wait until the release is finished
-    * Click `release` in the top-menu bar and click `confirm`
+# Deploying to Maven Central
+## Setup
+  * Make sure you have a [Maven Central](https://central.sonatype.com/) account with the correct rights ([documentation](https://central.sonatype.org/register/central-portal/))
+  * Make sure you have GPG setup with a private key recognized by Maven Central ([documentation](https://central.sonatype.org/publish/requirements/gpg/#distributing-your-public-key))
+  * Make sure you have added your signing keys and your maven central token id and secret added to your gradle.properties file.
+    It should look something like this:
 
-After this is all done, update the version in the build.gradle file to x.x.y-snapshot directly on master and push this to Github. This makes sure that developers continue their work on a snapshot branch.
-    * Do not update the README for this new snapshot, so that users can see the latest stable release in the README
+    ```
+      signing.keyId=
+      signing.gnupg.executable=gpg
+      signing.gnupg.keyName=
+      signing.gnupg.passphrase=
+
+      centralTokenId=
+      centralTokenSecret=
+    ```
+
+## Publishing
+  * Running the following Gradle command will directly publish, close and release the project to Maven Central: 
+    * `./gradlew clean build publishToSonatype closeAndReleaseSonatypeStagingRepository`
+    * The status should be visible on this page: https://central.sonatype.com/publishing/deployments
