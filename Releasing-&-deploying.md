@@ -26,8 +26,8 @@ Take the following steps to deploy and release Archie to version x.x.x:
       signing.gnupg.keyName=
       signing.gnupg.passphrase=
 
-      centralTokenId=
-      centralTokenSecret=
+      centralTokenUsername=
+      centralTokenPassword=
     ```
 
 ## Publishing
